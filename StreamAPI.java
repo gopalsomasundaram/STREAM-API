@@ -1,8 +1,8 @@
 /**
- * StreamAPI UC 2.3 - Ability to store the Transformed double value into a new List
- * * This program demonstrates how to transform primitive integers into double objects
- * and collect them into a List using the collect(Collectors.toCollection(...))
- * terminal operation.
+ * StreamAPI UC 2.4 - Ability to Filter Even Numbers and Store Results
+ * This program demonstrates the filtering capabilities of the Stream API.
+ * It uses a predicate to identify even numbers within an IntStream and
+ * collects the filtered results into a new array.
  *
  * @author gopal
  */
@@ -34,6 +34,7 @@ public class StreamAPI {
             System.out.println("1. Iterate and show elements of stream ");
             System.out.println("2. Transform to double and store in Array");
             System.out.println("3. Transform to double and store in List ");
+            System.out.println("4. Filter for even elements in Array");
             System.out.println("Any other number to Exit");
             System.out.print("Enter your choice: ");
 
@@ -62,10 +63,6 @@ public class StreamAPI {
                 case 3:
                     /*
                      * UC 2.3: Ability to store the Transformed double value into a new List
-                     * 1. .mapToDouble(s->(double)s) - Transform primitive int to primitive double
-                     * 2. .boxed() - Wraps primitive double into Double object (required for Collections)
-                     * 3. .collect(Collectors.toCollection(ArrayList::new)) - Terminal operation to
-                     * accumulate the elements into a specific List implementation.
                      */
                     List<Double> convertedList = Arrays.stream(arr)
                             .mapToDouble(s->(double)s)
@@ -74,6 +71,22 @@ public class StreamAPI {
 
                     System.out.println("Printing Converted List: ");
                     convertedList.stream().forEach(System.out::println);
+                    break;
+                case 4:
+                    /*
+                     * UC 2.4: Ability to filter the even numbers from the number Stream and store result
+                     * 1. Arrays.stream(arr) - Source (IntStream)
+                     * 2. .filter(num -> (num % 2) == 0) - Intermediate operation using a Predicate
+                     * to allow only even numbers to pass through.
+                     * 3. .toArray() - Terminal operation to collect results into an int array.
+                     */
+                    int[] evenElements = Arrays.stream(arr)
+                            .filter(num -> (num % 2) == 0)
+                            .toArray();
+
+                    System.out.println("Elements of array that are even:");
+                    Arrays.stream(evenElements)
+                            .forEach(System.out::println);
                     break;
                 default:
                     System.out.println("Exiting program...");
