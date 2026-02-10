@@ -1,14 +1,14 @@
 /**
- * StreamAPI UC 2.2 - Ability to Transform Elements and Store Results
- * * This program demonstrates the transformation capabilities of the Stream API.
- * It converts an integer array into a stream, maps each element to a double
- * type, and collects the transformed elements back into a new array.
+ * StreamAPI UC 2.3 - Ability to store the Transformed double value into a new List
+ * * This program demonstrates how to transform primitive integers into double objects
+ * and collect them into a List using the collect(Collectors.toCollection(...))
+ * terminal operation.
  *
  * @author gopal
  */
 
-import java.util.Arrays;
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class StreamAPI {
     public static void main(String[] args){
@@ -32,7 +32,8 @@ public class StreamAPI {
             if(stop) break;
             System.out.println("\n--- Stream API Menu ---");
             System.out.println("1. Iterate and show elements of stream ");
-            System.out.println("2. Transform to double and store");
+            System.out.println("2. Transform to double and store in Array");
+            System.out.println("3. Transform to double and store in List ");
             System.out.println("Any other number to Exit");
             System.out.print("Enter your choice: ");
 
@@ -49,10 +50,7 @@ public class StreamAPI {
                     break;
                 case 2:
                     /*
-                     * UC 2.2: Ability to Transform each element to double and store result
-                     * 1. Arrays.stream(arr) - Source (IntStream)
-                     * 2. .mapToDouble(s -> (double)s) - Intermediate transformation function
-                     * 3. .toArray() - Terminal operation to store the result in a new double array
+                     * UC 2.2: Ability to Transform each element to double and store in Array
                      */
                     double[] convertedDouble = Arrays.stream(arr)
                             .mapToDouble(s -> (double)s)
@@ -60,6 +58,22 @@ public class StreamAPI {
 
                     System.out.println("Stream converted to Double and stored in array:");
                     Arrays.stream(convertedDouble).forEach(System.out::println);
+                    break;
+                case 3:
+                    /*
+                     * UC 2.3: Ability to store the Transformed double value into a new List
+                     * 1. .mapToDouble(s->(double)s) - Transform primitive int to primitive double
+                     * 2. .boxed() - Wraps primitive double into Double object (required for Collections)
+                     * 3. .collect(Collectors.toCollection(ArrayList::new)) - Terminal operation to
+                     * accumulate the elements into a specific List implementation.
+                     */
+                    List<Double> convertedList = Arrays.stream(arr)
+                            .mapToDouble(s->(double)s)
+                            .boxed()
+                            .collect(Collectors.toCollection(ArrayList::new));
+
+                    System.out.println("Printing Converted List: ");
+                    convertedList.stream().forEach(System.out::println);
                     break;
                 default:
                     System.out.println("Exiting program...");
