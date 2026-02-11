@@ -1,8 +1,9 @@
 /**
- * StreamAPI UC 2.7 - Ability to find the Sum and the Average
- * This program demonstrates specialized reduction operations in the
- * Stream API. It utilizes sum() for aggregate addition and average()
- * to compute the mean, demonstrating how to handle numeric summaries.
+ * StreamAPI UC 2.8 - Ability to check for All Match or Any Match
+ * This program demonstrates matching terminal operations in the Stream API.
+ * It uses allMatch() to check if every element satisfies a condition and
+ * anyMatch() to check if at least one element satisfies it, illustrating
+ * boolean-based stream reduction.
  *
  * @author gopal
  */
@@ -37,62 +38,48 @@ public class StreamAPI {
             System.out.println("4. Filter for even elements in Array");
             System.out.println("5. Find First even element in Array");
             System.out.println("6. Find Min and Max even numbers");
-            System.out.println("7. find the sum and the average");
+            System.out.println("7. Find the sum and the average");
+            System.out.println("8. Find if all or any are even (UC 2.8)");
             System.out.println("Any other number to Exit");
             System.out.print("Enter your choice: ");
 
             int choice = scanner.nextInt();
             switch(choice){
                 case 1:
-                    /*
-                     * UC 2.1: Basic iteration
-                     */
+                    /* UC 2.1: Basic iteration */
                     System.out.println("Iterating through stream elements:");
                     Arrays.stream(arr).forEach(System.out::println);
                     break;
                 case 2:
-                    /*
-                     * UC 2.2: Transform to double and store in Array
-                     */
+                    /* UC 2.2: Transform to double and store in Array */
                     double[] convertedDouble = Arrays.stream(arr)
                             .mapToDouble(s -> (double)s)
                             .toArray();
-
                     System.out.println("Stream converted to Double and stored in array:");
                     Arrays.stream(convertedDouble).forEach(System.out::println);
                     break;
                 case 3:
-                    /*
-                     * UC 2.3: Transform to double and store in List
-                     */
+                    /* UC 2.3: Transform to double and store in List */
                     List<Double> convertedList = Arrays.stream(arr)
                             .mapToDouble(s->(double)s)
                             .boxed()
                             .collect(Collectors.toCollection(ArrayList::new));
-
                     System.out.println("Printing Converted List: ");
                     convertedList.stream().forEach(System.out::println);
                     break;
                 case 4:
-                    /*
-                     * UC 2.4: Filter even numbers
-                     */
+                    /* UC 2.4: Filter even numbers */
                     int[] evenElements = Arrays.stream(arr)
                             .filter(num -> (num % 2) == 0)
                             .toArray();
-
                     System.out.println("Elements of array that are even:");
-                    Arrays.stream(evenElements)
-                            .forEach(System.out::println);
+                    Arrays.stream(evenElements).forEach(System.out::println);
                     break;
                 case 5:
-                    /*
-                     * UC 2.5: Find first even number
-                     */
+                    /* UC 2.5: Find first even number */
                     int firstEven = Arrays.stream(arr)
                             .filter(x -> x % 2 == 0)
                             .findFirst().orElse(-1);
-
                     if(firstEven == -1) {
                         System.out.println("No Even Numbers in array");
                     } else {
@@ -100,17 +87,9 @@ public class StreamAPI {
                     }
                     break;
                 case 6:
-                    /*
-                     * UC 2.6: Find min and max even numbers
-                     */
-                    OptionalInt minEven = Arrays.stream(arr)
-                            .filter(x -> x % 2 == 0)
-                            .min();
-
-                    OptionalInt maxEven = Arrays.stream(arr)
-                            .filter(x -> x % 2 == 0)
-                            .max();
-
+                    /* UC 2.6: Find min and max even numbers */
+                    OptionalInt minEven = Arrays.stream(arr).filter(x -> x % 2 == 0).min();
+                    OptionalInt maxEven = Arrays.stream(arr).filter(x -> x % 2 == 0).max();
                     if (minEven.isPresent() && maxEven.isPresent()) {
                         System.out.println("Minimum even number: " + minEven.getAsInt());
                         System.out.println("Maximum even number: " + maxEven.getAsInt());
@@ -119,24 +98,31 @@ public class StreamAPI {
                     }
                     break;
                 case 7:
-                    /*
-                     * UC 2.7: Ability to find the sum and the average in the number stream
-                     * 1. .sum() - Terminal operation that returns the total as an int.
-                     * Returns 0 if the stream is empty.
-                     * 2. .average() - Terminal operation that returns an OptionalDouble.
-                     * Arithmetic mean calculation automatically handles division by count.
-                     */
+                    /* UC 2.7: Find sum and average */
                     int totalSum = Arrays.stream(arr).sum();
-
                     OptionalDouble avgValue = Arrays.stream(arr).average();
-
                     System.out.println("Sum of elements: " + totalSum);
-
                     if (avgValue.isPresent()) {
                         System.out.printf("Average of elements: %.2f%n", avgValue.getAsDouble());
                     } else {
                         System.out.println("Average: N/A (Empty Stream)");
                     }
+                    break;
+                case 8:
+                    /*
+                     * UC 2.8: Ability to find if all or any elements match a condition
+                     * 1. .allMatch(Predicate) - Returns true only if ALL elements meet the condition.
+                     * 2. .anyMatch(Predicate) - Returns true if AT LEAST ONE element meets the condition.
+                     * These are short-circuiting terminal operations.
+                     */
+                    boolean allEven = Arrays.stream(arr)
+                            .allMatch(num -> num % 2 == 0);
+
+                    boolean anyEven = Arrays.stream(arr)
+                            .anyMatch(num -> num % 2 == 0);
+
+                    System.out.println("Are all numbers even? " + (allEven ? "Yes" : "No"));
+                    System.out.println("Is there at least one even number? " + (anyEven ? "Yes" : "No"));
                     break;
                 default:
                     System.out.println("Exiting program...");
