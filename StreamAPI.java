@@ -1,8 +1,8 @@
 /**
- * StreamAPI UC 2.6 - Ability to find Minimum and Maximum Even Numbers
- * This program demonstrates the use of specialized terminal operations
- * min() and max() to find the bounds of a filtered dataset. It also
- * highlights the use of OptionalInt to safely handle potentially empty streams.
+ * StreamAPI UC 2.7 - Ability to find the Sum and the Average
+ * This program demonstrates specialized reduction operations in the
+ * Stream API. It utilizes sum() for aggregate addition and average()
+ * to compute the mean, demonstrating how to handle numeric summaries.
  *
  * @author gopal
  */
@@ -37,6 +37,7 @@ public class StreamAPI {
             System.out.println("4. Filter for even elements in Array");
             System.out.println("5. Find First even element in Array");
             System.out.println("6. Find Min and Max even numbers");
+            System.out.println("7. find the sum and the average");
             System.out.println("Any other number to Exit");
             System.out.print("Enter your choice: ");
 
@@ -100,11 +101,7 @@ public class StreamAPI {
                     break;
                 case 6:
                     /*
-                     * UC 2.6: Ability to find min and max even numbers
-                     * 1. .filter() - Isolates the even numbers for consideration.
-                     * 2. .min() / .max() - Terminal operations that compare elements
-                     * and return an OptionalInt (to account for empty streams).
-                     * 3. .isPresent() / .getAsInt() - Safe ways to access the results.
+                     * UC 2.6: Find min and max even numbers
                      */
                     OptionalInt minEven = Arrays.stream(arr)
                             .filter(x -> x % 2 == 0)
@@ -119,6 +116,26 @@ public class StreamAPI {
                         System.out.println("Maximum even number: " + maxEven.getAsInt());
                     } else {
                         System.out.println("No even numbers found to determine min/max.");
+                    }
+                    break;
+                case 7:
+                    /*
+                     * UC 2.7: Ability to find the sum and the average in the number stream
+                     * 1. .sum() - Terminal operation that returns the total as an int.
+                     * Returns 0 if the stream is empty.
+                     * 2. .average() - Terminal operation that returns an OptionalDouble.
+                     * Arithmetic mean calculation automatically handles division by count.
+                     */
+                    int totalSum = Arrays.stream(arr).sum();
+
+                    OptionalDouble avgValue = Arrays.stream(arr).average();
+
+                    System.out.println("Sum of elements: " + totalSum);
+
+                    if (avgValue.isPresent()) {
+                        System.out.printf("Average of elements: %.2f%n", avgValue.getAsDouble());
+                    } else {
+                        System.out.println("Average: N/A (Empty Stream)");
                     }
                     break;
                 default:
