@@ -1,9 +1,8 @@
 /**
- * StreamAPI UC 2.8 - Ability to check for All Match or Any Match
- * This program demonstrates matching terminal operations in the Stream API.
- * It uses allMatch() to check if every element satisfies a condition and
- * anyMatch() to check if at least one element satisfies it, illustrating
- * boolean-based stream reduction.
+ * StreamAPI UC 2.9 - Ability to Sort Stream in Ascending Order
+ * This program demonstrates the sorting capabilities of the Stream API.
+ * It utilizes the stateful intermediate operation sorted() to arrange
+ * elements in their natural order before displaying them.
  *
  * @author gopal
  */
@@ -39,7 +38,8 @@ public class StreamAPI {
             System.out.println("5. Find First even element in Array");
             System.out.println("6. Find Min and Max even numbers");
             System.out.println("7. Find the sum and the average");
-            System.out.println("8. Find if all or any are even (UC 2.8)");
+            System.out.println("8. Find if all or any are even");
+            System.out.println("9. Sort stream in ascending order");
             System.out.println("Any other number to Exit");
             System.out.print("Enter your choice: ");
 
@@ -109,20 +109,25 @@ public class StreamAPI {
                     }
                     break;
                 case 8:
-                    /*
-                     * UC 2.8: Ability to find if all or any elements match a condition
-                     * 1. .allMatch(Predicate) - Returns true only if ALL elements meet the condition.
-                     * 2. .anyMatch(Predicate) - Returns true if AT LEAST ONE element meets the condition.
-                     * These are short-circuiting terminal operations.
-                     */
-                    boolean allEven = Arrays.stream(arr)
-                            .allMatch(num -> num % 2 == 0);
-
-                    boolean anyEven = Arrays.stream(arr)
-                            .anyMatch(num -> num % 2 == 0);
-
+                    /* UC 2.8: Find if all or any match condition */
+                    boolean allEven = Arrays.stream(arr).allMatch(num -> num % 2 == 0);
+                    boolean anyEven = Arrays.stream(arr).anyMatch(num -> num % 2 == 0);
                     System.out.println("Are all numbers even? " + (allEven ? "Yes" : "No"));
                     System.out.println("Is there at least one even number? " + (anyEven ? "Yes" : "No"));
+                    break;
+                case 9:
+                    /*
+                     * UC 2.9: Ability to sort the stream in ascending order
+                     * 1. Arrays.stream(arr) - Source
+                     * 2. .sorted() - Stateful intermediate operation. It buffers all
+                     * elements to perform the sort before passing them to the next stage.
+                     * 3. .forEach() - Displays sorted elements horizontally.
+                     */
+                    System.out.println("Elements sorted in ascending order:");
+                    Arrays.stream(arr)
+                            .sorted()
+                            .forEach(System.out::println);
+                    System.out.println();
                     break;
                 default:
                     System.out.println("Exiting program...");
