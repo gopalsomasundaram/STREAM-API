@@ -1,8 +1,8 @@
 /**
- * StreamAPI UC 2.5 - Ability to Peek and Show the First Even Number
- * This program demonstrates how to use the findFirst() terminal operation
- * to retrieve the initial element that matches a specific predicate,
- * showcasing short-circuiting behavior in a Stream pipeline.
+ * StreamAPI UC 2.4 - Ability to Filter Even Numbers and Store Results
+ * This program demonstrates the filtering capabilities of the Stream API.
+ * It uses a predicate to identify even numbers within an IntStream and
+ * collects the filtered results into a new array.
  *
  * @author gopal
  */
@@ -35,7 +35,6 @@ public class StreamAPI {
             System.out.println("2. Transform to double and store in Array");
             System.out.println("3. Transform to double and store in List ");
             System.out.println("4. Filter for even elements in Array");
-            System.out.println("5. Find First even element in Array");
             System.out.println("Any other number to Exit");
             System.out.print("Enter your choice: ");
 
@@ -75,7 +74,11 @@ public class StreamAPI {
                     break;
                 case 4:
                     /*
-                     * UC 2.4: Ability to filter the even numbers
+                     * UC 2.4: Ability to filter the even numbers from the number Stream and store result
+                     * 1. Arrays.stream(arr) - Source (IntStream)
+                     * 2. .filter(num -> (num % 2) == 0) - Intermediate operation using a Predicate
+                     * to allow only even numbers to pass through.
+                     * 3. .toArray() - Terminal operation to collect results into an int array.
                      */
                     int[] evenElements = Arrays.stream(arr)
                             .filter(num -> (num % 2) == 0)
@@ -84,25 +87,6 @@ public class StreamAPI {
                     System.out.println("Elements of array that are even:");
                     Arrays.stream(evenElements)
                             .forEach(System.out::println);
-                    break;
-                case 5:
-                    /*
-                     * UC 2.5: Ability to peek and show the first even number
-                     * 1. .filter(x -> x % 2 == 0) - Identifies candidates
-                     * 2. .findFirst() - Terminal operation that returns an OptionalInt
-                     * containing the first matching element.
-                     * 3. .orElse(-1) - Handles the case where no even number exists
-                     * by providing a default value.
-                     */
-                    int firstEven = Arrays.stream(arr)
-                            .filter(x -> x % 2 == 0)
-                            .findFirst().orElse(-1);
-
-                    if(firstEven == -1) {
-                        System.out.println("No Even Numbers in array");
-                    } else {
-                        System.out.println("The first even number is: " + firstEven);
-                    }
                     break;
                 default:
                     System.out.println("Exiting program...");
